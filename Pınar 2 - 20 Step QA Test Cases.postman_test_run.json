@@ -1,0 +1,543 @@
+{
+	"id": "81279bd3-1beb-471b-9b22-ac2271bc787b",
+	"name": "Pınar 2 - 20 Step QA Test Cases",
+	"timestamp": "2025-09-13T22:12:06.460Z",
+	"collection_id": "48422119-967655c6-018e-42d8-a29b-0447a1a33ba7",
+	"folder_id": 0,
+	"environment_id": "0",
+	"totalPass": 8,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2025-09-13T22:12:04.167Z",
+	"totalFail": 1,
+	"results": [
+		{
+			"id": "fbfb4ad1-a033-4ccf-9a93-46b4eb21d3e3",
+			"name": "1. Login Valid User",
+			"url": "http://localhost:8000/login",
+			"time": 6,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				6
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "e6f7c11e-b538-4f05-9aea-39f09b917b5b",
+			"name": "2. Create Duplicate User (BUG)",
+			"url": "http://localhost:8000/users",
+			"time": 5,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Duplicate user returns 400/409": true
+			},
+			"testPassFailCounts": {
+				"Duplicate user returns 400/409": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Duplicate user returns 400/409": true
+				}
+			]
+		},
+		{
+			"id": "3f1c5eb5-36f9-44db-9d52-71191b79826e",
+			"name": "3. Invalid Email (BUG)",
+			"url": "http://localhost:8000/users",
+			"time": 4,
+			"responseCode": {
+				"code": 422,
+				"name": "Unprocessable Content"
+			},
+			"tests": {
+				"Invalid email returns 422": true
+			},
+			"testPassFailCounts": {
+				"Invalid email returns 422": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				4
+			],
+			"allTests": [
+				{
+					"Invalid email returns 422": true
+				}
+			]
+		},
+		{
+			"id": "b3846fd8-6819-4b36-a933-8026b035a341",
+			"name": "4. Short Password (BUG)",
+			"url": "http://localhost:8000/users",
+			"time": 10,
+			"responseCode": {
+				"code": 422,
+				"name": "Unprocessable Content"
+			},
+			"tests": {
+				"Short password returns 422": true
+			},
+			"testPassFailCounts": {
+				"Short password returns 422": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				10
+			],
+			"allTests": [
+				{
+					"Short password returns 422": true
+				}
+			]
+		},
+		{
+			"id": "7e5871fe-fcd9-4783-bd2e-727ed0486ab8",
+			"name": "5. Age Below Minimum (BUG)",
+			"url": "http://localhost:8000/users",
+			"time": 4,
+			"responseCode": {
+				"code": 422,
+				"name": "Unprocessable Content"
+			},
+			"tests": {
+				"Age < 18 returns 422": true
+			},
+			"testPassFailCounts": {
+				"Age < 18 returns 422": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				4
+			],
+			"allTests": [
+				{
+					"Age < 18 returns 422": true
+				}
+			]
+		},
+		{
+			"id": "5841b87f-17d1-456f-820b-7e9ac1a58ad7",
+			"name": "6. Age Above Maximum (BUG)",
+			"url": "http://localhost:8000/users",
+			"time": 4,
+			"responseCode": {
+				"code": 422,
+				"name": "Unprocessable Content"
+			},
+			"tests": {
+				"Age > 150 returns 422": true
+			},
+			"testPassFailCounts": {
+				"Age > 150 returns 422": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				4
+			],
+			"allTests": [
+				{
+					"Age > 150 returns 422": true
+				}
+			]
+		},
+		{
+			"id": "e31b5d22-05bd-4b51-9529-9fd3ab124b47",
+			"name": "7. Missing Required Field (BUG)",
+			"url": "http://localhost:8000/users",
+			"time": 5,
+			"responseCode": {
+				"code": 422,
+				"name": "Unprocessable Content"
+			},
+			"tests": {
+				"Missing username returns 422": true
+			},
+			"testPassFailCounts": {
+				"Missing username returns 422": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Missing username returns 422": true
+				}
+			]
+		},
+		{
+			"id": "460e22a5-e5c4-4994-9f3d-7818707222bd",
+			"name": "8. Login Wrong Password (BUG)",
+			"url": "http://localhost:8000/login",
+			"time": 107,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Wrong password returns 401": true
+			},
+			"testPassFailCounts": {
+				"Wrong password returns 401": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				107
+			],
+			"allTests": [
+				{
+					"Wrong password returns 401": true
+				}
+			]
+		},
+		{
+			"id": "6b4cd28d-ff14-4159-9512-cc3d51a22aeb",
+			"name": "9. Access Protected Without Token (BUG)",
+			"url": "http://localhost:8000/users/1",
+			"time": 5,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"PUT without token returns 401": true
+			},
+			"testPassFailCounts": {
+				"PUT without token returns 401": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"PUT without token returns 401": true
+				}
+			]
+		},
+		{
+			"id": "50bc588a-3f28-49db-ae15-51be8e830556",
+			"name": "10. Update Non-existent User (BUG)",
+			"url": "http://localhost:8000/users/9999",
+			"time": 6,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Update non-existent user returns 404": false
+			},
+			"testPassFailCounts": {
+				"Update non-existent user returns 404": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Update non-existent user returns 404": false
+				}
+			]
+		},
+		{
+			"id": "72f9344a-36da-4579-840f-72f9a850ee1d",
+			"name": "11. Delete Already Deleted User (BUG)",
+			"url": "http://localhost:8000/users/2",
+			"time": 38,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				38
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "a981752a-d18d-4f9b-8b36-4340c2f8760c",
+			"name": "12. Create Valid User 1",
+			"url": "http://localhost:8000/users",
+			"time": 5,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				5
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "356e0c64-ba9b-4f7d-8edb-095da622ee95",
+			"name": "13. Create Valid User 2",
+			"url": "http://localhost:8000/users",
+			"time": 5,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				5
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "61eae4ab-5aac-4885-b9a7-6453b4bc3df4",
+			"name": "14. Get All Users",
+			"url": "http://localhost:8000/users",
+			"time": 3,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				3
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "bfa3504b-4159-441a-8941-a77262b8e554",
+			"name": "15. Get Specific User",
+			"url": "http://localhost:8000/users/1",
+			"time": 4,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				4
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "dfca80a9-68f0-4a1d-941b-7d51e2a67593",
+			"name": "16. Update Valid User",
+			"url": "http://localhost:8000/users/1",
+			"time": 6,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				6
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "c0b6a706-0f06-4e9d-a3fb-b94157ae06c2",
+			"name": "17. Delete Valid User",
+			"url": "http://localhost:8000/users/3",
+			"time": 4,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				4
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "7974377f-5b78-45d1-972a-325553f06d5f",
+			"name": "18. Search Users",
+			"url": "http://localhost:8000/users/search?q=john",
+			"time": 5,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				5
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "e07395d5-6307-46c6-a3c5-02e875ba8cf3",
+			"name": "19. Get System Stats",
+			"url": "http://localhost:8000/stats",
+			"time": 4,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				4
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "72a9e9b8-a3d8-47bf-973e-af2865a8e19d",
+			"name": "20. Health Check",
+			"url": "http://localhost:8000/health",
+			"time": 4,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				4
+			],
+			"allTests": [
+				{}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 234,
+	"collection": {
+		"requests": [
+			{
+				"id": "fbfb4ad1-a033-4ccf-9a93-46b4eb21d3e3",
+				"method": "POST"
+			},
+			{
+				"id": "e6f7c11e-b538-4f05-9aea-39f09b917b5b",
+				"method": "POST"
+			},
+			{
+				"id": "3f1c5eb5-36f9-44db-9d52-71191b79826e",
+				"method": "POST"
+			},
+			{
+				"id": "b3846fd8-6819-4b36-a933-8026b035a341",
+				"method": "POST"
+			},
+			{
+				"id": "7e5871fe-fcd9-4783-bd2e-727ed0486ab8",
+				"method": "POST"
+			},
+			{
+				"id": "5841b87f-17d1-456f-820b-7e9ac1a58ad7",
+				"method": "POST"
+			},
+			{
+				"id": "e31b5d22-05bd-4b51-9529-9fd3ab124b47",
+				"method": "POST"
+			},
+			{
+				"id": "460e22a5-e5c4-4994-9f3d-7818707222bd",
+				"method": "POST"
+			},
+			{
+				"id": "6b4cd28d-ff14-4159-9512-cc3d51a22aeb",
+				"method": "PUT"
+			},
+			{
+				"id": "50bc588a-3f28-49db-ae15-51be8e830556",
+				"method": "PUT"
+			},
+			{
+				"id": "72f9344a-36da-4579-840f-72f9a850ee1d",
+				"method": "DELETE"
+			},
+			{
+				"id": "a981752a-d18d-4f9b-8b36-4340c2f8760c",
+				"method": "POST"
+			},
+			{
+				"id": "356e0c64-ba9b-4f7d-8edb-095da622ee95",
+				"method": "POST"
+			},
+			{
+				"id": "61eae4ab-5aac-4885-b9a7-6453b4bc3df4",
+				"method": "GET"
+			},
+			{
+				"id": "bfa3504b-4159-441a-8941-a77262b8e554",
+				"method": "GET"
+			},
+			{
+				"id": "dfca80a9-68f0-4a1d-941b-7d51e2a67593",
+				"method": "PUT"
+			},
+			{
+				"id": "c0b6a706-0f06-4e9d-a3fb-b94157ae06c2",
+				"method": "DELETE"
+			},
+			{
+				"id": "7974377f-5b78-45d1-972a-325553f06d5f",
+				"method": "GET"
+			},
+			{
+				"id": "e07395d5-6307-46c6-a3c5-02e875ba8cf3",
+				"method": "GET"
+			},
+			{
+				"id": "72a9e9b8-a3d8-47bf-973e-af2865a8e19d",
+				"method": "GET"
+			}
+		]
+	}
+}
